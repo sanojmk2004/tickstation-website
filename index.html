@@ -53,7 +53,8 @@ p{margin:0}a{color:inherit}
 .links a{text-decoration:none}.links a:hover{color:var(--ink)}
 #userChip{display:none;align-items:center;gap:8px;font-size:14px}
 #userChip img{width:28px;height:28px;border-radius:50%}
-@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:860px){.links{display:none}#navApp{margin-left:auto}}
+@media(max-width:520px){.hide-s{display:none}.nav .wrap{gap:10px}.logo small{display:none}}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="TickStation home">
@@ -62,7 +63,8 @@ p{margin:0}a{color:inherit}
   </a>
   <nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#xrover">XRover 5</a><a href="#features">Platform</a><a href="#ai">AI builder</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <span id="userChip"><img id="userPic" alt=""><span id="userName"></span></span>
-  <button class="btn pri" id="navSignin" data-signin>Sign in with Google</button>
+  <a class="btn" id="navApp" href="https://charts.xrover5.com/?install=1" target="_blank" rel="noopener" title="Download the TickStation app">⬇<span class="hide-s"> Download app</span></a>
+  <button class="btn pri" id="navSignin" data-signin>Sign in</button>
 </div></header>
 
 <style>
@@ -77,6 +79,8 @@ p{margin:0}a{color:inherit}
 .term #chg{white-space:nowrap}
 .term .tf{margin-left:auto;display:flex;gap:6px}.term .tf span{padding:2px 8px;border-radius:6px}.term .tf .on{background:#4f7cff2a;color:var(--acc2)}
 .term .fig{position:relative;height:clamp(280px,34vw,400px)}.term canvas{position:absolute;inset:0;width:100%;height:100%}
+.term.live iframe{display:block;width:100%;height:clamp(460px,44vw,600px);border:0;background:#0b0d12}
+:root{--gold:#f5b52e}
 .ai-float{position:absolute;right:14px;bottom:14px;width:min(300px,62%);background:#151923f2;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 20px 40px #0008}
 .ai-float b{font-family:"Space Grotesk",sans-serif}.ai-float .msg{color:var(--mute);margin-top:6px;min-height:3.2em}
 .legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
@@ -92,12 +96,9 @@ p{margin:0}a{color:inherit}
     <div class="ctas"><a class="btn pri" href="#pricing">Start the 3-day trial — $9</a><button class="btn" data-signin>Sign in with Google</button></div>
     <p class="fine">Works in your browser, installs on phone and desktop. No downloads, no Pine Script.</p>
   </div>
-  <div class="term" aria-label="Animated TickStation chart preview">
-    <div class="bar"><span class="sym">XAUUSD · Gold</span><span id="px">—</span><span id="chg"></span><span class="tf"><span>Tick</span><span class="on">1m</span><span>5m</span><span>15m</span></span></div>
-    <div class="fig"><canvas id="hero"></canvas>
-      <div class="ai-float" aria-hidden="true"><b>AI Strategy Builder</b><div class="msg" id="aiMsg"></div></div>
-    </div>
-    <div class="legend"><span><i style="background:var(--up)"></i>Data candle up</span><span><i style="background:var(--dn)"></i>Data candle down</span><span><i style="background:#4f7cff55"></i>Adaptive Zone</span><span style="margin-left:auto">Illustration, not live prices</span></div>
+  <div class="term live" aria-label="TickStation live chart, delayed 30 minutes for visitors">
+    <iframe id="tsFrame" src="https://charts.xrover5.com/" title="TickStation chart" loading="eager" allow="clipboard-write"></iframe>
+    <div class="legend"><span>⏱ The real TickStation, 30 minutes delayed for visitors</span><a href="#pricing" style="margin-left:auto;color:var(--gold);font-weight:600;text-decoration:none">Get live data →</a></div>
   </div>
 </div></section>
 
@@ -301,6 +302,13 @@ footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:v
 .msgline{font-size:14px;min-height:20px}
 </style>
 
+<style>#appDlg::backdrop{background:#000b}</style>
+<dialog id="appDlg" style="max-width:380px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:26px;text-align:center">
+  <div style="font-size:40px">📲</div><h3 style="margin:8px 0">Get the TickStation app</h3>
+  <p style="color:var(--mute);margin:0 0 18px">Charts full screen on your phone or computer, opened from your home screen. Free to install, no app store needed.</p>
+  <a class="btn pri" style="width:100%" href="https://charts.xrover5.com/?install=1" target="_blank" rel="noopener" onclick="this.closest('dialog').close()">⬇ Download app</a>
+  <button class="btn" style="width:100%;margin-top:10px;background:none" onclick="this.closest('dialog').close()">Not now</button>
+</dialog>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 {
@@ -387,47 +395,6 @@ const nextChat = () => {
 };
 const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); nextChat(); } }); io.observe(chatBody);
 
-const AIM = ['"Show me Data Candles above the zone on gold 5m"','Highlighted 14 up Data Candles above the Adaptive Zone.','"Backtest it on the last year"','Running on stored tick history…'];
-let ai = 0; const aiMsg = $('#aiMsg');
-const aiLoop = () => { aiMsg.textContent = AIM[ai++ % AIM.length]; }; aiLoop(); setInterval(aiLoop, 3200);
-
-/* ---------- hero chart (illustration) ---------- */
-const cv = $('#hero'), cx = cv.getContext('2d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let candles = [], price = 2650, cur;
-const newCandle = o => ({o, h:o, l:o, c:o, v:0});
-for (let i = 0; i < 70; i++) { const c = newCandle(price); for (let k = 0; k < 30; k++) step(c); candles.push(c); price = c.c; }
-cur = newCandle(price);
-function step(c){ const d = (Math.random() - .48) * 1.4; c.c = +(c.c + d).toFixed(2); c.h = Math.max(c.h, c.c); c.l = Math.min(c.l, c.c); c.v += Math.abs(d); }
-function draw(){
-  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-  cv.width = W * r; cv.height = H * r; cx.setTransform(r,0,0,r,0,0); cx.clearRect(0,0,W,H);
-  const n = Math.max(20, Math.floor(W / 11)), all = [...candles, cur].slice(-n);
-  let hi = Math.max(...all.map(c => c.h)), lo = Math.min(...all.map(c => c.l)); const pad = (hi - lo) * .12; hi += pad; lo -= pad;
-  const right = 58, y = v => 10 + (hi - v) / (hi - lo) * (H - 20), cw = (W - right) / n;
-  cx.strokeStyle = '#1c2130'; cx.lineWidth = 1; cx.fillStyle = '#6b7488'; cx.font = '11px Inter,sans-serif';
-  for (let g = 1; g < 5; g++) { const gy = H * g / 5; cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W - right, gy); cx.stroke(); cx.fillText((hi - (hi - lo) * gy / H).toFixed(1), W - right + 6, gy + 4); }
-  // adaptive zone (smoothed band — illustration only)
-  const mid = []; let m = all[0].c; all.forEach(c => { m += (c.c - m) * .08; mid.push(m); });
-  const band = (hi - lo) * .06;
-  cx.beginPath(); mid.forEach((v,i) => cx.lineTo(i * cw + cw/2, y(v + band))); for (let i = mid.length - 1; i >= 0; i--) cx.lineTo(i * cw + cw/2, y(mid[i] - band));
-  cx.closePath(); cx.fillStyle = '#4f7cff26'; cx.fill();
-  const vmax = Math.max(...all.map(c => c.v)) || 1;
-  all.forEach((c,i) => {
-    const up = c.c >= c.o, strong = c.v / vmax > .55, x = i * cw + cw/2;
-    const col = up ? (strong ? '#20c7a5' : '#1f6f61') : (strong ? '#ff5d5d' : '#7a3a40');
-    cx.strokeStyle = col; cx.beginPath(); cx.moveTo(x, y(c.h)); cx.lineTo(x, y(c.l)); cx.stroke();
-    cx.fillStyle = col; const t = y(Math.max(c.o,c.c)), b = y(Math.min(c.o,c.c)); cx.fillRect(x - cw*.32, t, cw*.64, Math.max(1, b - t));
-  });
-  const ly = y(cur.c); cx.setLineDash([3,3]); cx.strokeStyle = '#4f7cff'; cx.beginPath(); cx.moveTo(0, ly); cx.lineTo(W - right, ly); cx.stroke(); cx.setLineDash([]);
-  cx.fillStyle = '#4f7cff'; cx.fillRect(W - right, ly - 9, right, 18); cx.fillStyle = '#fff'; cx.fillText(cur.c.toFixed(2), W - right + 6, ly + 4);
-  $('#px').textContent = cur.c.toFixed(2);
-  const ch = cur.c - candles[0].o; const ce = $('#chg'); ce.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2); ce.style.color = ch >= 0 ? 'var(--up)' : 'var(--dn)';
-}
-let ticks = 0;
-const tick = () => { step(cur); if (++ticks % 24 === 0) { candles.push(cur); candles = candles.slice(-200); cur = newCandle(cur.c); } draw(); };
-const ro = new ResizeObserver(draw); ro.observe(cv);
-if (!reduce) setInterval(tick, 160); else draw();
 
 /* ---------- sign-in + lead capture ---------- */
 const MODAL_HTML = '<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="card">\n  <button class="x" data-close aria-label="Close">×</button>\n  <div id="stepA">\n    <h3 id="mTitle">Sign in to TickStation</h3>\n    <p style="margin:8px 0 18px">Use your Google account. We never see your Google password.</p>\n    <div id="gbtn"></div>\n    <p class="msgline" id="msgA"></p>\n  </div>\n  <form id="stepB" style="display:none;gap:14px">\n    <h3>Welcome, <span id="hiName"></span></h3>\n    <p>Add your WhatsApp number so your mentor and strategy alerts can reach you.</p>\n    <label>WhatsApp number with country code<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx" required></label>\n    <label>Plan you\'re interested in<select id="planSel"></select></label>\n    <button class="btn pri" type="submit">Continue</button>\n    <p class="msgline" id="msgB"></p>\n  </form>\n</div></div>\n';
@@ -501,6 +468,14 @@ function goCheckout(){
   location.href = `https://wa.me/${CFG.whatsapp}?text=${t}`;
 }
 if (user) signedIn(user);
+
+/* ---------- first visit: offer the app once ---------- */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let asked = false; try { asked = !!localStorage.getItem('ts_app_offer'); } catch (e) { asked = true; }
+if (!asked && !standalone) setTimeout(() => {
+  if (document.querySelector('dialog[open]') || $('#modal')?.classList.contains('on')) return;
+  try { localStorage.setItem('ts_app_offer', '1'); $('#appDlg').showModal(); } catch (e) {}
+}, 6000);
 }
 </script>
 </body>
