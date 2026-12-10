@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TickStation — the home of XRover 5 candles</title>
+<meta name="claude:search" content="Marketing website for TickStation, a premium tick-level charting platform that is the only home of the XRover 5 Intelligent Candle System. Dark trading-terminal look with a live animated candle chart, feature sections, an AI strategy builder demo, comparison table, three pricing plans, FAQ and Google sign-in. Similar to a SaaS landing page for a charting platform.">
+<meta name="description" content="TickStation is a tick-level charting platform and the only place to use the XRover 5 Intelligent Candle System: Data Candles, Adaptive Zones, AI strategy builder by chat and voice, instant backtesting and optimisation.">
+<meta property="og:title" content="TickStation — powered by XRover Tech">
+<meta property="og:description" content="Tick-level charts, XRover 5 Data Candles and an AI strategy builder you can talk to.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="canonical" href="https://tickstation.in/">
+<meta property="og:url" content="https://tickstation.in/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, premium — a pro instrument, not a hype page.
+   IDEA: the page behaves like a trading terminal at night: tick tape, panels, a live chart.
+   PICTURE: a live tick chart with coloured Data Candles and an Adaptive Zone band, an AI builder card over it.
+   COLOUR+TYPE: ink #0b0d12, porcelain #eef1f6, cobalt #4f7cff accent, teal/coral for up/down only; Space Grotesk + Inter.
+   LAYOUT: full-bleed dark bands, 1240px content, cards in grids that collapse to one column under 600px. */
+:root{color-scheme:dark;--bg:#0b0d12;--bg2:#10131a;--panel:#151923;--line:#232938;--ink:#eef1f6;--mute:#98a1b3;--acc:#4f7cff;--acc2:#8fb0ff;--up:#20c7a5;--dn:#ff5d5d;--gold:#e9c46a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.12)}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.grid{display:grid;gap:18px}
+.tag{display:inline-block;font-size:13px;color:var(--acc2);background:#4f7cff1a;border:1px solid #4f7cff40;padding:3px 10px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:#0b0d12e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none}
+.logo small{font:500 12px Inter,sans-serif;color:var(--mute);display:block;line-height:1}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+#userChip{display:none;align-items:center;gap:8px;font-size:14px}
+#userChip img{width:28px;height:28px;border-radius:50%}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="TickStation home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4f7cff"/><path d="M9 22v-8M9 12v-2M17 25V12M17 10V8M25 19v-9M25 26v-3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="6.5" y="14" width="5" height="8" rx="1" fill="#fff"/><rect x="14.5" y="12" width="5" height="9" rx="1" fill="#20c7a5"/><rect x="22.5" y="10" width="5" height="9" rx="1" fill="#fff"/></svg>
+    <span>TickStation<small>powered by XRover Tech</small></span>
+  </a>
+  <nav class="links" aria-label="Sections"><a href="#xrover">XRover 5</a><a href="#features">Platform</a><a href="#ai">AI builder</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <span id="userChip"><img id="userPic" alt=""><span id="userName"></span></span>
+  <button class="btn pri" id="navSignin" data-signin>Sign in with Google</button>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(40px,5vw,72px);background:radial-gradient(1200px 500px at 70% 0%,#1a2547 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);margin:16px 0 18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.hero .fine{font-size:14px;color:var(--mute)}
+.term{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#121624,#0d1018);box-shadow:0 40px 120px -40px #4f7cff55;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);flex-wrap:wrap}
+.term .sym{color:var(--ink);font-weight:600}.term #px{font:600 16px "Space Grotesk",sans-serif;color:var(--ink);white-space:nowrap}
+.term #chg{white-space:nowrap}
+.term .tf{margin-left:auto;display:flex;gap:6px}.term .tf span{padding:2px 8px;border-radius:6px}.term .tf .on{background:#4f7cff2a;color:var(--acc2)}
+.term .fig{position:relative;height:clamp(280px,34vw,400px)}.term canvas{position:absolute;inset:0;width:100%;height:100%}
+.ai-float{position:absolute;right:14px;bottom:14px;width:min(300px,62%);background:#151923f2;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 20px 40px #0008}
+.ai-float b{font-family:"Space Grotesk",sans-serif}.ai-float .msg{color:var(--mute);margin-top:6px;min-height:3.2em}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ai-float{display:none}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">The only home of the XRover 5 Intelligent Candle System</span>
+    <h1>See every tick. Trade with candles that think.</h1>
+    <p class="lead">TickStation is a tick-level charting platform built around XRover 5 Data Candles and Adaptive Zones. Build a strategy by talking to it, backtest it in seconds, and optimise it before you risk a cent.</p>
+    <div class="ctas"><a class="btn pri" href="#pricing">Start the 3-day trial — $9</a><button class="btn" data-signin>Sign in with Google</button></div>
+    <p class="fine">Works in your browser, installs on phone and desktop. No downloads, no Pine Script.</p>
+  </div>
+  <div class="term" aria-label="Animated TickStation chart preview">
+    <div class="bar"><span class="sym">XAUUSD · Gold</span><span id="px">—</span><span id="chg"></span><span class="tf"><span>Tick</span><span class="on">1m</span><span>5m</span><span>15m</span></span></div>
+    <div class="fig"><canvas id="hero"></canvas>
+      <div class="ai-float" aria-hidden="true"><b>AI Strategy Builder</b><div class="msg" id="aiMsg"></div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--up)"></i>Data candle up</span><span><i style="background:var(--dn)"></i>Data candle down</span><span><i style="background:#4f7cff55"></i>Adaptive Zone</span><span style="margin-left:auto">Illustration, not live prices</span></div>
+  </div>
+</div></section>
+
+<style>
+.tape{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.tape div{display:inline-flex;gap:48px;padding:14px 0;animation:tape 40s linear infinite;font-size:15px;color:var(--mute)}
+.tape b{color:var(--ink);font-weight:600}
+@keyframes tape{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-label="Platform highlights"><div id="tape"></div></div>
+
+<style>
+.x5 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pill3{display:grid;gap:14px;margin-top:28px}
+.pill3 .card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px}
+.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#4f7cff1f}
+.pill3 p{color:var(--mute);font-size:15px;margin-top:4px}
+.excl{padding:28px;border-radius:20px;background:linear-gradient(150deg,#1b2442,#121624 60%);border:1px solid #2c3966}
+.excl h3{font-size:26px;margin-bottom:12px}.excl p{color:#c8d0e0}
+.excl ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.excl li{padding-left:28px;position:relative}.excl li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--up)}
+@media(max-width:900px){.x5 .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band x5" id="xrover"><div class="wrap">
+  <div>
+    <span class="tag">XRover 5 · exclusive to TickStation</span>
+    <h2 style="margin-top:14px">A candle system you won't find on any other chart.</h2>
+    <p class="lead" style="margin-top:16px">XRover 5 reads what is happening inside each candle and paints it for you. From now on it is delivered only through TickStation, on tick data we collect ourselves.</p>
+    <div class="pill3">
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2"><path d="M6 4v16M12 2v20M18 6v12"/><rect x="4" y="8" width="4" height="7" fill="#20c7a5" stroke="none"/><rect x="10" y="6" width="4" height="10" fill="#8fb0ff" stroke="none"/><rect x="16" y="9" width="4" height="5" fill="#ff5d5d" stroke="none"/></svg></div><div><h3>Data Candles</h3><p>Every candle carries a value and a colour that show the strength behind the move, so you see effort and exhaustion at a glance.</p></div></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2"><path d="M2 9c5-3 9 3 20-1M2 16c5-3 9 3 20-1"/></svg></div><div><h3>Adaptive Zones</h3><p>Zones that move with the market instead of fixed lines, marking where price matters most on the higher timeframe.</p></div></div>
+      <div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><h3>Safe Exit</h3><p>Exit guidance built into the system, so a strategy knows when to step aside, not just when to step in.</p></div></div>
+    </div>
+  </div>
+  <div class="excl">
+    <h3>Why the best candles live here</h3>
+    <p>Other platforms limit how much history you can see and how deep you can test. TickStation was built so XRover 5 has room to work.</p>
+    <ul>
+      <li>Our own tick feed, collected 24 × 5 — not resampled minute bars</li>
+      <li>Shape Lab and XRover HTF ready as separate strategies</li>
+      <li>Create your own strategies on top of XRover Candles</li>
+      <li>Years of stored history for backtests, not weeks</li>
+      <li>One login on phone, tablet and desktop</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.feat{background:var(--bg2);border-block:1px solid var(--line)}
+.feat .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+.feat .card p{color:var(--mute);font-size:15px;margin-top:8px}
+.feat .card .ico{margin-bottom:16px}
+@media(max-width:900px){.feat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="features"><div class="wrap">
+  <span class="tag">The platform</span>
+  <h2 style="margin-top:14px;max-width:20ch">Everything a serious chart needs, nothing it doesn't.</h2>
+  <div class="grid" id="featGrid"></div>
+</div></section>
+
+<style>
+.ai .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.chat{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.chat .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.chat .body{padding:18px;display:grid;gap:12px;min-height:330px;align-content:start}
+.b{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5}
+.b.u{justify-self:end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.b.a{background:#1d2230;border-bottom-left-radius:4px}
+.b.a code{font-size:13px;color:var(--acc2)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.res div{background:#0f121a;border-radius:10px;padding:8px;font-size:12px;color:var(--mute)}.res b{display:block;color:var(--ink);font-size:15px}
+.wave{display:flex;gap:3px;align-items:center;height:20px}.wave i{width:3px;background:var(--acc2);border-radius:2px;animation:w 1s ease-in-out infinite}
+@keyframes w{50%{height:4px}}
+.steps{display:grid;gap:16px;margin-top:28px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.steps span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#4f7cff22;color:var(--acc2);font-weight:600}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.ai .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ai" id="ai"><div class="wrap">
+  <div>
+    <span class="tag">Pro · AI Strategy Builder</span>
+    <h2 style="margin-top:14px">Describe a strategy. Hear it back. Test it instantly.</h2>
+    <p class="lead" style="margin-top:16px">Type or speak in plain English, Malayalam, Hindi or Tamil. The builder turns your idea into rules on XRover Candles, runs the backtest on tick history and searches for better settings — no code.</p>
+    <div class="steps">
+      <div><span>1</span><p><b style="color:var(--ink)">Chat or talk.</b> "Buy the first up Data Candle above the zone, stop under the candle, two targets."</p></div>
+      <div><span>2</span><p><b style="color:var(--ink)">Instant backtest.</b> Win rate, drawdown, profit factor and every trade on the chart in seconds.</p></div>
+      <div><span>3</span><p><b style="color:var(--ink)">Optimise.</b> The builder tries thousands of setting combinations and shows which held up across market conditions.</p></div>
+      <div><span>4</span><p><b style="color:var(--ink)">Get alerts.</b> Switch the strategy on and receive its signals on WhatsApp.</p></div>
+    </div>
+  </div>
+  <div class="chat" aria-label="Example conversation with the AI Strategy Builder">
+    <div class="top"><span>Strategy Builder · Gold 5m</span><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px;animation-delay:.2s"></i><i style="height:12px;animation-delay:.4s"></i><i style="height:18px;animation-delay:.1s"></i><i style="height:10px;animation-delay:.3s"></i></span></div>
+    <div class="body" id="chatBody"></div>
+  </div>
+</div></section>
+
+<style>
+.cmp table{width:100%;border-collapse:collapse;margin-top:36px;font-size:15px}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font:600 15px "Space Grotesk",sans-serif;color:var(--mute)}
+.cmp thead th:nth-child(2){color:var(--ink);background:#4f7cff1a;border-radius:12px 12px 0 0}
+.cmp td:nth-child(2){background:#4f7cff0d;color:var(--ink)}
+.cmp td:nth-child(3){color:var(--mute)}
+.y{color:var(--up);font-weight:600}.n{color:var(--mute)}
+.cmp .note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section class="band cmp" id="compare"><div class="wrap">
+  <span class="tag">Compare</span>
+  <h2 style="margin-top:14px;max-width:22ch">Built for one job: finding an edge with XRover 5.</h2>
+  <table class="stack"><thead><tr><th>What you get</th><th>TickStation</th><th>General charting platforms</th></tr></thead><tbody id="cmpBody"></tbody></table>
+  <p class="note">General charting platforms are excellent all-rounders; this table compares what matters for trading XRover 5.</p>
+</div></section>
+
+<style>
+.price{background:var(--bg2);border-block:1px solid var(--line)}
+.price .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:16px;position:relative}
+.plan.hot{border-color:var(--acc);background:linear-gradient(180deg,#18203a,var(--panel) 45%);box-shadow:0 30px 80px -40px #4f7cff88}
+.plan .badge{position:absolute;top:-12px;left:24px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px}
+.plan .amt{font:700 44px "Space Grotesk",sans-serif;line-height:1}.plan .amt small{font:500 16px Inter,sans-serif;color:var(--mute)}
+.plan .ren{font-size:14px;color:var(--mute);min-height:22px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;flex:1}
+.plan li{padding-left:26px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border:solid var(--up);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plan .btn{width:100%}
+.price .all{margin-top:22px;font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:900px){.price .grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}}
+</style>
+<section class="band price" id="pricing"><div class="wrap">
+  <div style="text-align:center"><span class="tag">Pricing in USD</span><h2 style="margin-top:14px">Pick your seat at the station.</h2><p class="lead" style="margin:14px auto 0">Start for three days, then stay on the plan that fits how you trade. Cancel any time.</p></div>
+  <div class="grid" id="plans"></div>
+  <p class="all">Every plan includes tick-level charts, XRover Candles, the installable app and secure Google sign-in.</p>
+</div></section>
+
+<style>
+.faq .wrap{max-width:880px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font:600 18px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+.faq summary::after{content:"+";color:var(--acc2);font-size:24px}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin-top:8px}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Questions traders ask</h2>
+  <div id="faqList" style="margin-top:24px"></div>
+</div></section>
+
+<style>
+.cta{text-align:center;background:radial-gradient(800px 300px at 50% 100%,#1a2547,transparent 70%)}
+.cta h2{max-width:20ch;margin:0 auto}.cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h4{color:var(--ink);font:600 15px "Space Grotesk",sans-serif;margin:0 0 10px}
+footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--ink)}
+.risk{max-width:1240px;margin:28px auto 0;font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cta"><div class="wrap">
+  <h2>XRover 5 now lives at TickStation.</h2>
+  <p class="lead" style="margin:16px auto 0">Three days, nine dollars, the full candle system.</p>
+  <div class="ctas"><a class="btn pri" href="#pricing">See plans</a><button class="btn" data-signin>Sign in with Google</button></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top" style="display:flex;padding:0">TickStation</a><p style="margin-top:10px">TickStation — powered by XRover Tech, a software company in Bakkalam, Kannur, Kerala 670562.</p>
+    <p style="margin-top:10px">info@xrover5.com · WhatsApp +91 62383 77856</p></div>
+  <div><h4>Product</h4><a href="#xrover">XRover 5</a><a href="#features">Platform</a><a href="#ai">AI Strategy Builder</a><a href="#pricing">Pricing</a></div>
+  <div><h4>Company</h4><a href="https://wa.me/916238377856?text=Hi%2C%20I%20have%20a%20question%20about%20TickStation">WhatsApp support</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/about.html">About &amp; credits</a></div>
+</div>
+<p class="risk">TickStation is charting and analysis software. It does not give investment advice, manage money or execute trades for you. Trading forex, gold, CFDs and derivatives carries a high risk of loss and is not suitable for everyone. Backtest and optimisation results are hypothetical, are based on past data and do not guarantee future results. © <span id="yr"></span> XRover Tech.</p>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#000a;padding:16px}
+.modal.on{display:grid}
+.modal .card{width:min(440px,100%);padding:28px;display:grid;gap:16px}
+.modal h3{font-size:24px}.modal p{color:var(--mute);font-size:15px}
+.modal label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.modal input,.modal select{min-height:46px;border-radius:10px;border:1px solid var(--line);background:#0f121a;color:var(--ink);padding:0 12px;font:16px Inter,sans-serif}
+.modal .x{justify-self:end;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;min-width:44px;min-height:44px;margin:-14px -10px -20px 0}
+#gbtn{min-height:44px;display:flex;justify-content:center}
+.msgline{font-size:14px;min-height:20px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="card">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div id="stepA">
+    <h3 id="mTitle">Sign in to TickStation</h3>
+    <p style="margin:8px 0 18px">Use your Google account. We never see your Google password.</p>
+    <div id="gbtn"></div>
+    <p class="msgline" id="msgA"></p>
+  </div>
+  <form id="stepB" style="display:none;gap:14px">
+    <h3>Welcome, <span id="hiName"></span></h3>
+    <p>Add your WhatsApp number so your mentor and strategy alerts can reach you.</p>
+    <label>WhatsApp number with country code<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx" required></label>
+    <label>Plan you're interested in<select id="planSel"></select></label>
+    <button class="btn pri" type="submit">Continue</button>
+    <p class="msgline" id="msgB"></p>
+  </form>
+</div></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+{
+/* ---------- Settings: edit here ---------- */
+const CFG = {
+  googleClientId: '',                        // from Google Cloud Console → Credentials → OAuth client (Web). Empty = demo mode
+  api: '/api',                               // the PHP folder shipped with this site
+  checkout: {                                // CRM checkout links (crm.xrover5.com/buy.php?p=PRODUCT_ID) — fill after creating the products in the CRM
+    trial: '', premium: '', pro: ''
+  },
+  whatsapp: '916238377856'
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- content ---------- */
+const TAPE = [['Tick-level','charts'],['XRover 5','Data Candles'],['Adaptive','Zones'],['AI builder','chat + voice'],['Instant','backtesting'],['Strategy','optimisation'],['WhatsApp','alerts'],['24×7 mentor','4 languages'],['Forex · Gold','Indian markets'],['Install','as an app']];
+$('#tape').innerHTML = [...TAPE, ...TAPE].map(([a,b]) => `<span><b>${a}</b> ${b}</span>`).join('');
+
+const ICON = d => `<div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></div>`;
+const FEAT = [
+  ['<path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/>','Tick-level charts','Every tick from our own feed, with tick, second and minute charts. See the move inside the candle, not just its outline.'],
+  ['<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>','XRover Candles by default','The clean XRover view — Data candle colours, values and Adaptive Zones — with XRover HTF and Shape Lab as add-on strategies.'],
+  ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','Instant backtesting','Test a strategy on years of stored history in seconds and replay every trade on the chart.'],
+  ['<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Optimisation','Search thousands of setting combinations and see which ones stay stable, not just which one peaked.'],
+  ['<path d="M12 3a4 4 0 014 4v4a4 4 0 01-8 0V7a4 4 0 014-4z"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>','Talk to your chart','Build and change strategies by chat or voice in English, Malayalam, Hindi or Tamil.'],
+  ['<path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/>','Your own strategies','Create strategies on top of XRover Candles and keep a daily record of how each one performs.'],
+  ['<path d="M4 5h16v11H8l-4 4z"/>','WhatsApp alerts','Strategy signals and price levels delivered to WhatsApp the moment they trigger.'],
+  ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>','24 × 7 AI mentor','A mentor you can chat or talk with any time, with hand-off to our support team on WhatsApp.'],
+  ['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','Install anywhere','An installable app for Android, iPhone, Windows and Mac. One account, synced everywhere.']
+];
+$('#featGrid').innerHTML = FEAT.map(([d,t,p]) => `<div class="card">${ICON(d)}<h3>${t}</h3><p>${p}</p></div>`).join('');
+
+const CMP = [
+  ['XRover 5 Data Candles & Adaptive Zones','Built in','Not available'],
+  ['Chart data','Our own tick feed','Usually broker or exchange bars'],
+  ['Backtest history on low timeframes','Years of stored ticks','Often limited by plan'],
+  ['Build a strategy without code','Chat or talk to the AI builder','Usually a scripting language'],
+  ['Strategy optimisation','Built in','Manual or third-party'],
+  ['Alerts on WhatsApp','Built in','Email, app or webhook'],
+  ['Mentor support','24 × 7 in 4 languages','Help centre']
+];
+$('#cmpBody').innerHTML = CMP.map(([a,b,c]) => `<tr><td>${a}</td><td><span class="y">✓</span> ${b}</td><td>${c}</td></tr>`).join('');
+
+const PLANS = [
+  {id:'trial', name:'Trial', amt:9, per:'/ 3 days', ren:'One-time, no auto-renewal', items:['XRover 5 access on TickStation','Sample strategy','Tick-level charts on desktop and phone'], cta:'Start trial'},
+  {id:'premium', name:'Premium', amt:149, per:'first month', ren:'Then $49 / month', hot:true, items:['XRover 5 access on TickStation','Sample strategy','XRover 5 Intelligent Candle System course','24 × 7 AI mentor'], cta:'Get Premium'},
+  {id:'pro', name:'Pro', amt:499, per:'first month', ren:'Then $149 / month', items:['XRover 5 access on TickStation','AI Strategy Builder by chat and voice','Instant backtesting','Strategy optimisation','WhatsApp strategy alerts','24 × 7 AI mentor'], cta:'Go Pro'}
+];
+$('#plans').innerHTML = PLANS.map(p => `<div class="card plan${p.hot?' hot':''}">${p.hot?'<span class="badge">Most popular</span>':''}
+  <h3>${p.name}</h3><div class="amt">$${p.amt} <small>${p.per}</small></div><div class="ren">${p.ren}</div>
+  <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <button class="btn${p.hot?' pri':''}" data-buy="${p.id}">${p.cta}</button></div>`).join('');
+$('#planSel').innerHTML = PLANS.map(p => `<option value="${p.id}">${p.name} — $${p.amt} ${p.per}</option>`).join('');
+
+const FAQ = [
+  ['Can I still get XRover 5 on other charting platforms?','No. New XRover 5 access is delivered only through TickStation, where it runs on our own tick data with the full feature set.'],
+  ['Which markets can I chart?','Forex majors and gold today, with Indian markets through our Angel One feed. More symbols are added regularly.'],
+  ['Do I need to know Pine Script or any code?','No. Pro members build strategies by chatting or talking with the AI Strategy Builder. Everyone else uses ready strategies with simple settings.'],
+  ['What happens after the 3-day trial?','The trial ends by itself. Nothing renews. If you like it, pick Premium or Pro and keep everything you set up.'],
+  ['How do renewals work?','Premium and Pro bill the first month at the launch price, then renew monthly at $49 or $149. You can cancel before the next renewal.'],
+  ['Does TickStation trade for me?','No. TickStation is charting and analysis software. You decide and place your own trades with your own broker.'],
+  ['How do I pay?','International card or PayPal in USD, USDT, or UPI and cards in rupees for customers in India.']
+];
+$('#faqList').innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---------- AI chat demo ---------- */
+const CHAT = [
+  ['u','Build a gold strategy: buy the first up Data Candle that closes above the Adaptive Zone. Stop below the candle, targets 1R and 2R.'],
+  ['a','Done. I added <code>Long · first up Data Candle above zone</code> with stop under the candle low and two targets. Running a backtest now…'],
+  ['a','__res'],
+  ['u','Only trade the London and New York sessions and optimise the zone length.'],
+  ['a','Session filter added. Optimisation finished — I picked the most stable zone length, not the single best one. Want WhatsApp alerts for it?']
+];
+const chatBody = $('#chatBody');
+const resHTML = 'Backtest finished on stored tick history.<div class="res"><div>Trades<b>—</b></div><div>Win rate<b>—</b></div><div>Profit factor<b>—</b></div></div><div style="font-size:12px;color:var(--mute);margin-top:6px">Example conversation — your numbers appear here.</div>';
+let ci = 0;
+const nextChat = () => {
+  if (ci >= CHAT.length) { setTimeout(() => { chatBody.innerHTML = ''; ci = 0; nextChat(); }, 6000); return; }
+  const [w, t] = CHAT[ci++];
+  const d = document.createElement('div'); d.className = 'b ' + w; d.innerHTML = t === '__res' ? resHTML : t;
+  chatBody.appendChild(d); setTimeout(nextChat, w === 'u' ? 1600 : 2400);
+};
+const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); nextChat(); } }); io.observe(chatBody);
+
+const AIM = ['"Show me Data Candles above the zone on gold 5m"','Highlighted 14 up Data Candles above the Adaptive Zone.','"Backtest it on the last year"','Running on stored tick history…'];
+let ai = 0; const aiMsg = $('#aiMsg');
+const aiLoop = () => { aiMsg.textContent = AIM[ai++ % AIM.length]; }; aiLoop(); setInterval(aiLoop, 3200);
+
+/* ---------- hero chart (illustration) ---------- */
+const cv = $('#hero'), cx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let candles = [], price = 2650, cur;
+const newCandle = o => ({o, h:o, l:o, c:o, v:0});
+for (let i = 0; i < 70; i++) { const c = newCandle(price); for (let k = 0; k < 30; k++) step(c); candles.push(c); price = c.c; }
+cur = newCandle(price);
+function step(c){ const d = (Math.random() - .48) * 1.4; c.c = +(c.c + d).toFixed(2); c.h = Math.max(c.h, c.c); c.l = Math.min(c.l, c.c); c.v += Math.abs(d); }
+function draw(){
+  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r,0,0,r,0,0); cx.clearRect(0,0,W,H);
+  const n = Math.max(20, Math.floor(W / 11)), all = [...candles, cur].slice(-n);
+  let hi = Math.max(...all.map(c => c.h)), lo = Math.min(...all.map(c => c.l)); const pad = (hi - lo) * .12; hi += pad; lo -= pad;
+  const right = 58, y = v => 10 + (hi - v) / (hi - lo) * (H - 20), cw = (W - right) / n;
+  cx.strokeStyle = '#1c2130'; cx.lineWidth = 1; cx.fillStyle = '#6b7488'; cx.font = '11px Inter,sans-serif';
+  for (let g = 1; g < 5; g++) { const gy = H * g / 5; cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W - right, gy); cx.stroke(); cx.fillText((hi - (hi - lo) * gy / H).toFixed(1), W - right + 6, gy + 4); }
+  // adaptive zone (smoothed band — illustration only)
+  const mid = []; let m = all[0].c; all.forEach(c => { m += (c.c - m) * .08; mid.push(m); });
+  const band = (hi - lo) * .06;
+  cx.beginPath(); mid.forEach((v,i) => cx.lineTo(i * cw + cw/2, y(v + band))); for (let i = mid.length - 1; i >= 0; i--) cx.lineTo(i * cw + cw/2, y(mid[i] - band));
+  cx.closePath(); cx.fillStyle = '#4f7cff26'; cx.fill();
+  const vmax = Math.max(...all.map(c => c.v)) || 1;
+  all.forEach((c,i) => {
+    const up = c.c >= c.o, strong = c.v / vmax > .55, x = i * cw + cw/2;
+    const col = up ? (strong ? '#20c7a5' : '#1f6f61') : (strong ? '#ff5d5d' : '#7a3a40');
+    cx.strokeStyle = col; cx.beginPath(); cx.moveTo(x, y(c.h)); cx.lineTo(x, y(c.l)); cx.stroke();
+    cx.fillStyle = col; const t = y(Math.max(c.o,c.c)), b = y(Math.min(c.o,c.c)); cx.fillRect(x - cw*.32, t, cw*.64, Math.max(1, b - t));
+  });
+  const ly = y(cur.c); cx.setLineDash([3,3]); cx.strokeStyle = '#4f7cff'; cx.beginPath(); cx.moveTo(0, ly); cx.lineTo(W - right, ly); cx.stroke(); cx.setLineDash([]);
+  cx.fillStyle = '#4f7cff'; cx.fillRect(W - right, ly - 9, right, 18); cx.fillStyle = '#fff'; cx.fillText(cur.c.toFixed(2), W - right + 6, ly + 4);
+  $('#px').textContent = cur.c.toFixed(2);
+  const ch = cur.c - candles[0].o; const ce = $('#chg'); ce.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2); ce.style.color = ch >= 0 ? 'var(--up)' : 'var(--dn)';
+}
+let ticks = 0;
+const tick = () => { step(cur); if (++ticks % 24 === 0) { candles.push(cur); candles = candles.slice(-200); cur = newCandle(cur.c); } draw(); };
+const ro = new ResizeObserver(draw); ro.observe(cv);
+if (!reduce) setInterval(tick, 160); else draw();
+
+/* ---------- sign-in + lead capture ---------- */
+const modal = $('#modal');
+let user = null; try { user = JSON.parse(sessionStorage.getItem('ts_user') || 'null'); } catch (e) {}
+let wantPlan = null;
+const openModal = () => { modal.classList.add('on'); if (user) showStepB(); else renderGoogle(); };
+const closeModal = () => modal.classList.remove('on');
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-signin]')) { wantPlan = null; openModal(); }
+  const b = e.target.closest('[data-buy]'); if (b) { wantPlan = b.dataset.buy; if (user && user.phone) goCheckout(); else openModal(); }
+  if (e.target.closest('[data-close]') || e.target === modal) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function renderGoogle(){
+  $('#stepA').style.display = ''; $('#stepB').style.display = 'none';
+  const ready = window.google && google.accounts && google.accounts.id;
+  if (!CFG.googleClientId || !ready) {
+    $('#gbtn').innerHTML = '<button class="btn" id="demoBtn" type="button">Continue with Google (preview)</button>';
+    $('#msgA').textContent = CFG.googleClientId ? 'Loading Google…' : 'Preview mode: Google sign-in switches on once the client ID is set.';
+    $('#demoBtn').onclick = () => signedIn({name:'Preview User', email:'preview@example.com', picture:'', phone:''});
+    if (CFG.googleClientId) setTimeout(renderGoogle, 800);
+    return;
+  }
+  google.accounts.id.initialize({client_id: CFG.googleClientId, callback: onGoogle, ux_mode: 'popup'});
+  $('#gbtn').innerHTML = ''; google.accounts.id.renderButton($('#gbtn'), {theme:'filled_black', size:'large', shape:'pill', text:'continue_with', width: 300});
+  $('#msgA').textContent = '';
+}
+async function post(path, body){
+  const r = await fetch(CFG.api + path, {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({ok:false, error:'Server error'}));
+  if (!j.ok) throw new Error(j.error || 'Something went wrong');
+  return j;
+}
+async function onGoogle(resp){
+  $('#msgA').textContent = 'Signing you in…';
+  try { const j = await post('/google.php', {credential: resp.credential, plan: wantPlan, page: location.href, ref: document.referrer}); signedIn(j.user); }
+  catch (e) { $('#msgA').textContent = e.message; }
+}
+function signedIn(u){
+  user = u; try { sessionStorage.setItem('ts_user', JSON.stringify(u)); } catch (e) {}
+  $('#userChip').style.display = 'inline-flex'; $('#userName').textContent = (u.name || '').split(' ')[0];
+  if (u.picture) $('#userPic').src = u.picture; else $('#userPic').style.display = 'none';
+  $('#navSignin').textContent = 'My plans'; $('#navSignin').removeAttribute('data-signin'); $('#navSignin').onclick = () => location.hash = 'pricing';
+  if (u.phone && wantPlan) { closeModal(); goCheckout(); } else showStepB();
+}
+function showStepB(){
+  $('#stepA').style.display = 'none'; $('#stepB').style.display = 'grid';
+  $('#hiName').textContent = (user.name || 'trader').split(' ')[0];
+  $('#phone').value = user.phone || ''; $('#planSel').value = wantPlan || 'premium';
+}
+$('#stepB').addEventListener('submit', async e => {
+  e.preventDefault();
+  const phone = $('#phone').value.trim(), plan = $('#planSel').value;
+  if (phone.replace(/\D/g,'').length < 10) { $('#msgB').textContent = 'Please enter your WhatsApp number with country code.'; return; }
+  $('#msgB').textContent = 'Saving…';
+  try {
+    if (CFG.googleClientId) await post('/profile.php', {phone, plan});
+    user.phone = phone; try { sessionStorage.setItem('ts_user', JSON.stringify(user)); } catch (e) {}
+    wantPlan = plan; $('#msgB').textContent = ''; closeModal(); goCheckout();
+  } catch (err) { $('#msgB').textContent = err.message; }
+});
+function goCheckout(){
+  const url = CFG.checkout[wantPlan];
+  const p = PLANS.find(x => x.id === wantPlan);
+  if (url) { location.href = url; return; }
+  const t = encodeURIComponent(`Hi, I want the TickStation ${p ? p.name : ''} plan. My email: ${user ? user.email : ''}`);
+  location.href = `https://wa.me/${CFG.whatsapp}?text=${t}`;
+}
+if (user) signedIn(user);
+}
+</script>
+</body>
+</html>
