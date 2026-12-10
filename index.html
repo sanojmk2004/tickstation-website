@@ -350,7 +350,7 @@ $('#cmpBody').innerHTML = CMP.map(([a,b,c]) => `<tr><td>${a}</td><td><span class
 const PLANS = [
   {id:'trial', name:'Trial', amt:9, per:'/ 3 days', ren:'One-time, no auto-renewal', items:['XRover 5 access on TickStation','Sample strategy','Tick-level charts on desktop and phone'], cta:'Start trial'},
   {id:'premium', name:'Premium', amt:149, per:'first month', ren:'Then $49 / month', hot:true, items:['XRover 5 access on TickStation','Sample strategy','XRover 5 Intelligent Candle System course','24 × 7 AI mentor'], cta:'Get Premium'},
-  {id:'pro', name:'Pro', amt:499, per:'first month', ren:'Then $149 / month', items:['XRover 5 access on TickStation','AI Strategy Builder by chat and voice','Instant backtesting','Strategy optimisation','WhatsApp strategy alerts','24 × 7 AI mentor'], cta:'Go Pro'}
+  {id:'pro', name:'Pro', amt:499, per:'first month', ren:'Then $149 / month', items:['Everything in Premium — XRover 5, sample strategy, course and 24 × 7 AI mentor','AI Strategy Builder by chat and voice','Instant backtesting with full results','Strategy optimisation','WhatsApp strategy alerts'], cta:'Go Pro'}
 ];
 $('#plans').innerHTML = PLANS.map(p => `<div class="card plan${p.hot?' hot':''}">${p.hot?'<span class="badge">Most popular</span>':''}
   <h3>${p.name}</h3><div class="amt">$${p.amt} <small>${p.per}</small></div><div class="ren">${p.ren}</div>
