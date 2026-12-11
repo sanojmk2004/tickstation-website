@@ -241,6 +241,7 @@ p{margin:0}a{color:inherit}
 .plan .badge{position:absolute;top:-12px;left:24px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px}
 .plan .amt{font:700 44px "Space Grotesk",sans-serif;line-height:1}.plan .amt small{font:500 16px Inter,sans-serif;color:var(--mute)}
 .plan .ren{font-size:14px;color:var(--mute);min-height:22px}
+.plan .offer{font-size:14px;color:#f5d48a;background:#2a1f05;border:1px solid #4a3a10;border-radius:10px;padding:8px 10px}.plan .offer b{color:#f5b52e}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;flex:1}
 .plan li{padding-left:26px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border:solid var(--up);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .plan .btn{width:100%}
@@ -250,7 +251,7 @@ p{margin:0}a{color:inherit}
 <section class="band price" id="pricing"><div class="wrap">
   <div style="text-align:center"><span class="tag">Pricing in USD</span><h2 style="margin-top:14px">Pick your seat at the station.</h2><p class="lead" style="margin:14px auto 0">Start for three days, then stay on the plan that fits how you trade. Cancel any time.</p></div>
   <div class="grid" id="plans"></div>
-  <p class="all">Every plan includes tick-level charts, XRover Candles, the installable app and secure Google sign-in.</p>
+  <p class="all">Every plan includes tick-level charts, XRover Candles, the installable app and secure Google sign-in.<br>Attended the XRover 5 Masterclass? Enter your personal discount code at checkout: Premium $149 and Pro $299 for the first month.</p>
 </div></section>
 
 <style>
@@ -357,11 +358,12 @@ $('#cmpBody').innerHTML = CMP.map(([a,b,c]) => `<tr><td>${a}</td><td><span class
 
 const PLANS = [
   {id:'trial', name:'Trial', amt:9, per:'/ 3 days', ren:'One-time, no auto-renewal', items:['XRover 5 access on TickStation','Sample strategy','Tick-level charts on desktop and phone'], cta:'Start trial'},
-  {id:'premium', name:'Premium', amt:149, per:'first month', ren:'Then $49 / month', hot:true, items:['XRover 5 access on TickStation','Sample strategy','XRover 5 Intelligent Candle System course','24 × 7 AI mentor'], cta:'Get Premium'},
-  {id:'pro', name:'Pro', amt:499, per:'first month', ren:'Then $149 / month', items:['Everything in Premium — XRover 5, sample strategy, course and 24 × 7 AI mentor','AI Strategy Builder by chat and voice','Instant backtesting with full results','Strategy optimisation','WhatsApp strategy alerts'], cta:'Go Pro'}
+  {id:'premium', name:'Premium', amt:300, per:'first month', ren:'Then $49 / month', offer:149, hot:true, items:['XRover 5 access on TickStation','Sample strategy','XRover 5 Intelligent Candle System course','24 × 7 AI mentor'], cta:'Get Premium'},
+  {id:'pro', name:'Pro', amt:499, per:'first month', ren:'Then $149 / month', offer:299, items:['Everything in Premium — XRover 5, sample strategy, course and 24 × 7 AI mentor','AI Strategy Builder by chat and voice','Instant backtesting with full results','Strategy optimisation','WhatsApp strategy alerts'], cta:'Go Pro'}
 ];
 $('#plans').innerHTML = PLANS.map(p => `<div class="card plan${p.hot?' hot':''}">${p.hot?'<span class="badge">Most popular</span>':''}
   <h3>${p.name}</h3><div class="amt">$${p.amt} <small>${p.per}</small></div><div class="ren">${p.ren}</div>
+  ${p.offer ? `<div class="offer">🎟 <b>$${p.offer}</b> first month with your Masterclass code</div>` : ''}
   <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
   <button class="btn${p.hot?' pri':''}" data-buy="${p.id}">${p.cta}</button></div>`).join('');
 
@@ -370,7 +372,8 @@ const FAQ = [
   ['Which markets can I chart?','Forex majors and gold today, with Indian markets through our Angel One feed. More symbols are added regularly.'],
   ['Do I need to know Pine Script or any code?','No. Pro members build strategies by chatting or talking with the AI Strategy Builder. Everyone else uses ready strategies with simple settings.'],
   ['What happens after the 3-day trial?','The trial ends by itself. Nothing renews. If you like it, pick Premium or Pro and keep everything you set up.'],
-  ['How do renewals work?','Premium and Pro bill the first month at the launch price, then renew monthly at $49 or $149. You can cancel before the next renewal.'],
+  ['How do renewals work?','The first month of Premium is $300 and of Pro $499. After that they renew monthly at $49 (Premium) or $149 (Pro). You can cancel before the next renewal.'],
+  ['Is there a discount?','Yes. Everyone who attends the free XRover 5 Masterclass gets a personal discount code: Premium for $149 and Pro for $299 for the first month. Each code works once and for a limited time after the Masterclass.'],
   ['Does TickStation trade for me?','No. TickStation is charting and analysis software. You decide and place your own trades with your own broker.'],
   ['How do I pay?','International card or PayPal in USD, USDT, or UPI and cards in rupees for customers in India.']
 ];
